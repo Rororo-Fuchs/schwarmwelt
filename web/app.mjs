@@ -12,7 +12,7 @@ function status(text){$('status').textContent=text}
 function toggle(value=!running){running=value;$('toggle').textContent=running?'Pause':'Start';$('step').disabled=running;status(running?'Läuft':'Pausiert');if(running)lastStepAt=performance.now();draw()}
 function restart(){
   const raw=$('seed').value,seed=Number(raw);
-  if(raw===''||!Number.isInteger(seed)||seed<0||seed>4294967295){$('seed').reportValidity();status('Seed ungültig');return}
+  if(raw===''||!Number.isInteger(seed)||seed<0||seed>4294967295){$('seed').reportValidity();$('scenario').value=world.scenario;status('Seed ungültig');return}
   toggle(false);world=new World(seed,$('scenario').value);$('scenario-note').textContent=SCENARIOS[world.scenario].description;status('Bereit');refresh();draw();
 }
 function select(id){selected=id;$('agent').value=String(id);refresh();draw()}
