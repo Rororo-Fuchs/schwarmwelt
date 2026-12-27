@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Schwarmwelt I – interaktives künstlerisches Modell symbolischer Begegnungen.">
+  <title>Schwarmwelt I · Begegnungen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div><p class="kicker">UNW — Galerie der Unwahrscheinlichkeiten</p><h1>Schwarmwelt <i>I</i></h1><p class="intro">48 Individuen. Fünf Zeichen. Acht Pulse pro Begegnung.</p></div>
+    <a class="source" href="https://github.com/Rororo-Fuchs/schwarmwelt/tree/74df9d5a969d4651c730125905a2a4b861125f62/lab/0.1.0" target="_blank" rel="noopener">Zum ursprünglichen Labor ↗</a>
+  </header>
+  <main>
+    <section class="work" aria-label="Interaktive Versuchsanordnung">
+      <div class="topbar">
+        <div class="mode"><label for="scenario">Anordnung</label><select id="scenario">
+          <option value="baseline">Zustandsgebundene Rituale</option>
+          <option value="noSequence">Zustand ohne Sequenz</option>
+          <option value="imitation">Sichtbare Sequenzimitation</option>
+          <option value="mixing">Durchmischung</option>
+          <option value="trace">Experimentelles Sozialgedächtnis</option>
+        </select></div>
+        <div class="transport"><button type="button" class="primary" id="toggle" aria-keyshortcuts="Space">Start</button><button type="button" id="step" title="Einen Tick ausführen">Ein Tick</button><label for="speed">Tempo <select id="speed"><option value="1">1 ×</option><option value="4">4 ×</option><option value="12">12 ×</option></select></label></div>
+        <div class="reset"><label for="seed">Seed <input type="number" id="seed" value="23" min="0" max="4294967295" step="1" inputmode="numeric"></label><button type="button" id="restart">Neue Welt</button></div>
+      </div>
+      <p class="scenario-note" id="scenario-note"></p>
+      <div class="stage">
+        <section class="field" aria-label="Simulationsfeld">
+          <div class="fieldhead"><div class="modepair"><button type="button" id="surface" aria-pressed="true">Oberfläche</button><button type="button" id="diagnostic" aria-pressed="false">Diagnose</button></div><button type="button" id="gallery" aria-pressed="false">Galerieansicht</button></div>
+          <div class="canvas-wrap">
+            <canvas id="world" aria-label="Vier Zonen mit Agenten und tatsächlichen symbolischen Begegnungen. Wähle einen Agenten über die Liste oder durch Antippen." role="img"></canvas>
+            <div class="fieldlegend"><span>Linien = tatsächliche Begegnungen im aktuellen Tick</span><span class="glyphs">△ ○ ⬡ ◇ ✦</span></div>
+          </div>
+          <div class="statusline" aria-live="off"><span>Tick <b id="tick">0</b></span><span>Begegnungen <b id="encounters">0</b></span><span>Generationswechsel <b id="turnovers">0</b></span><span id="status">Bereit</span></div>
+        </section>
+        <aside class="inspector" aria-label="Beobachtung eines Individuums">
+          <div class="inspector-head"><p class="kicker">Beobachtung</p><label for="agent">Individuum</label><select id="agent"></select></div>
+          <div id="agent-card" class="agent-card"><div class="agent-glyph" id="last-symbol">·</div><div><h2 id="agent-name">A00</h2><p id="agent-meta">Zone 1</p></div></div>
+          <div class="episode">
+            <div class="sectionheading"><h2>Letzte Begegnung</h2><span id="episode-tick"></span></div>
+            <p id="episode-empty">Starte einen Lauf oder führe einen Tick aus.</p>
+            <div id="episode-details" hidden><div id="pulse-grid" class="pulse-grid"></div><p id="pulse-caption"></p></div>
+          </div>
+          <div id="diagnostic-details" hidden>
+            <div class="sectionheading"><h2>Privater Zustand</h2></div>
+            <div id="valence"></div><h3>Schätzung des Gegenübers</h3><div id="belief"></div>
+            <p class="small">Zustandsnummern sind interne Modellkategorien, keine Wörter oder Gefühle. Die Schätzung kennt nicht den tatsächlichen Zustand des Partners.</p>
+          </div>
+          <div class="explanation"><h2>Was ist hier sichtbar?</h2><p>Begegnungen werden innerhalb einer Zone zufällig gepaart, nicht nach räumlicher Nähe. Die Zeichen besitzen keine vorgegebenen Bedeutungen.</p><p>Der erste Puls ist ein Ausdruck des internen Zustands. Weitere Pulse entstehen aus einer erlernten Handlungspolitik. Die Linien zeigen keine nachgewiesenen Beziehungen.</p></div>
+        </aside>
+      </div>
+    </section>
+    <section class="notes"><h2>Eine Versuchsanordnung, kein Nachweis</h2><p>Diese Browserfassung ist eine Präsentationsadaption des Schwarmwelt-I-Labors 0.1.0. Sie übernimmt dessen Modellregeln, verwendet aber einen eigenen Zufallsgenerator. Gleiche Seeds im Python-Labor und im Browser ergeben daher nicht dieselben Trajektorien. Das Labor selbst ist keine numerische Replik der früheren Batchversuche. Die sichtbaren Folgen sind ein Anlass zum Beobachten, kein Beweis von Sprache, Kultur oder eigenständiger Wertigkeit.</p><p>Alle Vorgänge finden lokal im Browser statt. Keine Aufzeichnung oder Übertragung von Nutzerdaten. <a href="https://github.com/Rororo-Fuchs/schwarmwelt">Projektarchiv</a> · <a href="https://github.com/Rororo-Fuchs/schwarmwelt/blob/74df9d5a969d4651c730125905a2a4b861125f62/LICENSE">MIT-Lizenz</a></p></section>
+  </main>
+  <footer>Schwarmwelt I · Browsermodell der UNW — Galerie der Unwahrscheinlichkeiten</footer>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
