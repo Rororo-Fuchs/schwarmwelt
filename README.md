@@ -18,7 +18,7 @@ The laboratory application is not a numerically identical port of the earlier Nu
 
 ## Interaktive Browserfassung (Präsentationsadaption)
 
-[Browsermodell und Startanleitung](web/README.md) · 48 Individuen, fünf Zeichen, acht Pulse, fünf Szenarien; Galerie-/Diagnoseansicht. Die Browserfassung adaptiert die Laborregeln mit eigener Zufallsfolge und ist weder eine numerische Replik noch ein Nachweis von Sprache oder Kultur. Öffentliche Site und Browser-/Praxisabnahme stehen aus.
+[Browsermodell und Startanleitung](web/README.md) · [Werktext für Nayla El Hadid](web/WERKTEXT-NAYLA.md) · 48 Individuen, fünf Zeichen, acht Pulse, fünf Szenarien; Galerie-/Diagnoseansicht. Die Browserfassung adaptiert die Laborregeln mit eigener Zufallsfolge und ist weder eine numerische Replik noch ein Nachweis von Sprache oder Kultur. Öffentliche Site und Browser-/Praxisabnahme stehen aus.
 
 ## Repository map
 

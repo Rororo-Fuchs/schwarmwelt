@@ -1,6 +1,13 @@
 import {World,SYMBOLS,SCENARIOS} from './model.mjs';
 const $=id=>document.getElementById(id);
 const canvas=$('world'),ctx=canvas.getContext('2d');
+const SCENARIO_NOTES={
+  baseline:'Grundmodell: Der erste Puls ist zustandsabhängig. Die Folgewahl richtet sich nach der anfänglichen privaten Zustandsschätzung und dem jeweils vorigen Partnersymbol.',
+  noSequence:'Was geschieht, wenn das vorherige Zeichen bei der Folgewahl keine Rolle mehr spielt? Die private Zustandsschätzung bleibt ein Auswahlmerkmal.',
+  imitation:'Was lässt sich durch sichtbare Nachahmung allein hervorbringen? Die Folgewahl verwendet das vorherige Partnersymbol; der erste Puls ist zustandsunabhängig.',
+  mixing:'Was verändert sich, wenn Grenzen bei jedem versuchten Übertritt durchlässig sind? Die übrigen Regeln bleiben wie im Grundmodell.',
+  trace:'Welche Folgen hat ein von uns zusätzlich angelegtes Gedächtnis der Zone? Begegnungen können vergängliche Spuren für spätere Zeichenwahlen hinterlassen.'
+};
 const COLORS=['#8fb4b7','#b2c7a0','#d3ac88','#b1a3cd'];
 let world=new World(),running=false,diagnostic=false,selected=0,gal=false,frame=0,lastPaint=0,lastStepAt=0,geometry=[];
 const agentName=id=>'A'+String(id).padStart(2,'0');
@@ -13,7 +20,7 @@ function toggle(value=!running){running=value;$('toggle').textContent=running?'P
 function restart(){
   const raw=$('seed').value,seed=Number(raw);
   if(raw===''||!Number.isInteger(seed)||seed<0||seed>4294967295){$('seed').reportValidity();$('scenario').value=world.scenario;status('Seed ungültig');return}
-  toggle(false);world=new World(seed,$('scenario').value);$('scenario-note').textContent=SCENARIOS[world.scenario].description;status('Bereit');refresh();draw();
+  toggle(false);world=new World(seed,$('scenario').value);$('scenario-note').textContent=SCENARIO_NOTES[world.scenario] ?? SCENARIOS[world.scenario].description;status('Bereit');refresh();draw();
 }
 function select(id){selected=id;$('agent').value=String(id);refresh();draw()}
 function resize(){
@@ -53,10 +60,10 @@ function draw(){
 }
 function refresh(){
   $('tick').textContent=fmt(world.tick);$('encounters').textContent=fmt(world.encounters);$('turnovers').textContent=fmt(world.turnovers);
-  const a=world.agents[selected];$('agent-name').textContent=agentName(a.id);$('agent-meta').textContent='Zone '+(a.zone+1)+' · Alter '+fmt(a.age)+' Ticks';$('last-symbol').textContent=glyph(a.age===0?-1:a.last);
+  const a=world.agents[selected];$('agent-name').textContent=agentName(a.id);$('agent-meta').textContent='Zone '+(a.zone+1)+' · Alter: '+fmt(a.age)+' Schritte';$('last-symbol').textContent=glyph(a.age===0?-1:a.last);
   // Ein Slot kann beim Turnover neu besetzt werden. Keine Begegnung aus einem früheren Leben als aktuelle Biografie anzeigen.
   const episode=world.history.findLast(p=>p.tick>world.tick-a.age&&(p.left===selected||p.right===selected));
-  $('episode-empty').hidden=!!episode;$('episode-details').hidden=!episode;$('episode-tick').textContent=episode?'Tick '+fmt(episode.tick):'';
+  $('episode-empty').hidden=!!episode;$('episode-details').hidden=!episode;$('episode-tick').textContent=episode?'Schritt '+fmt(episode.tick):'';
   if(episode){
     const left=episode.left===selected,other=left?episode.right:episode.left,swapped=left?['a','b']:['b','a'];const grid=$('pulse-grid');grid.replaceChildren();
     grid.append(element('span','Puls','index'));
@@ -95,4 +102,4 @@ document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||['INP
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)toggle(false)});
 window.addEventListener('pagehide',()=>cancelAnimationFrame(frame));
 new ResizeObserver(resize).observe(canvas);
-$('scenario-note').textContent=SCENARIOS[world.scenario].description;refresh();resize();frame=requestAnimationFrame(animate);
+$('scenario-note').textContent=SCENARIO_NOTES[world.scenario] ?? SCENARIOS[world.scenario].description;refresh();resize();frame=requestAnimationFrame(animate);

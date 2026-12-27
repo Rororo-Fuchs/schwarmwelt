@@ -2,6 +2,12 @@
 
 Interaktive Präsentationsfassung des Schwarmwelt-I-Labors (Referenz: [74df9d5a](https://github.com/Rororo-Fuchs/schwarmwelt/tree/74df9d5a969d4651c730125905a2a4b861125f62/lab/0.1.0)). Sie gehört zur künstlerischen Werkreihe UNW – Galerie der Unwahrscheinlichkeiten und ist keine neue Forschungsreihe.
 
+## Vermittlung und Werktext
+
+Die Web-App ist als Galeriewerk mit einer Einführung von Nayla El Hadid aufgebaut: von der Frage nach Qualia und Valenz zum Austausch von Zeichen, dann zur gemeinsamen Praxis und Überlieferung. Die anschauliche Beobachtungsanleitung steht direkt beim Modell; die fünf Versuchsanordnungen, sechs Teile des Modells und die Entstehungsgeschichte werden darunter erläutert. Technische Provenienz und Grenzen stehen in einem eigenen aufklappbaren Archivhinweis. Der [sprechbare Werktext für die Galerie](WERKTEXT-NAYLA.md) ist eine redaktionelle Fassung zur Abnahme und basiert auf dem öffentlichen historischen I-Archiv. Es handelt sich nicht um ein historisch vorliegendes Zitat.
+
+Diese Überarbeitung vom 27.12.2026 betrifft ausschließlich Text, Layout und allgemeinverständliche Bedienbeschriftung bzw. Variantenbeschreibungen in der Oberfläche. Der Simulationskern `model.mjs`, die Szenarien und Lernregeln sind unverändert. Alle zehn bestehenden Node-Tests erneut bestanden; HTML-Struktur/IDs, interne Anker, Label-Zuordnungen und Anzahl der erklärten Szenarien geprüft. Tatsächliche Browser-/Layout- und künstlerische Abnahme weiter offen. Keine Veröffentlichung der Website.
+
 ## Lokal starten
 
 Aus dem Repository-Stammverzeichnis:

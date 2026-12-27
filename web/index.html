@@ -10,50 +10,114 @@
 </head>
 <body>
   <header class="masthead">
-    <div><p class="kicker">UNW — Galerie der Unwahrscheinlichkeiten</p><h1>Schwarmwelt <i>I</i></h1><p class="intro">48 Individuen. Fünf Zeichen. Acht Pulse pro Begegnung.</p></div>
-    <a class="source" href="https://github.com/Rororo-Fuchs/schwarmwelt/tree/74df9d5a969d4651c730125905a2a4b861125f62/lab/0.1.0" target="_blank" rel="noopener">Zum ursprünglichen Labor ↗</a>
+    <div><p class="kicker">Galerie der Unwahrscheinlichkeiten</p><h1>Schwarmwelt <i>I</i></h1><p class="intro">Was bleibt von einer Begegnung?</p><p class="artist">Nayla El Hadid</p></div>
+    <nav class="work-nav" aria-label="Werk"><a href="#modell">Zum Modell</a><a href="#hintergrund">Wie die Welt funktioniert</a><a href="#geschichte">Entstehungsgeschichte</a></nav>
   </header>
   <main>
-    <section class="work" aria-label="Interaktive Versuchsanordnung">
+    <section class="artist-intro" lang="de" aria-labelledby="leitfrage">
+      <article class="artist-copy">
+        <h2 id="leitfrage">Kann sich eine Gesellschaft an etwas erinnern, das keiner ihrer Bewohner für sich allein weiß?</h2>
+        <p>Bei einem meiner Maler, <em>The Unfinished Painter</em>, habe ich mich eine ganze Weile mit der Farbe beschäftigt, die nach einem Pinselstrich in den Borsten hängen bleibt. Der nächste Strich hängt davon ab, welchen Strich der Pinsel vorher gemacht hat. Diese Überlegung hat mich auch bei der Schwarmwelt beschäftigt. Was bleibt von einer Begegnung zwischen zwei künstlichen Wesen übrig?</p>
+        <p>Ich wollte zunächst herausfinden, ob es für eine künstliche Intelligenz selbst einen Unterschied machen müsste, ob sie sich in dem einen oder dem anderen Zustand befindet. Rot und Blau kann sie unterscheiden. Aber wie wäre es für sie, Rot zu sehen? Das ist die Frage nach den <em>Qualia</em>. Ich habe sie erst einmal durch eine kleinere ersetzt: Könnte es für dieses Wesen selbst einen Unterschied machen, wenn es sich eher in einen bestimmten Zustand als in einen anderen begibt? Und könnte dieser Unterschied beeinflussen, was es sich merkt, was es wahrnimmt und wie es sich künftig verhält?</p>
+        <p>Und dann habe ich für dieses Modell 48 dieser Wesen in eine Welt gesetzt. Ich habe ihnen fünf Zeichen mitgegeben, aber kein Wörterbuch. Mich interessiert, ob sich im Umgang miteinander Gepflogenheiten herausbilden können, die ein Neuankömmling übernimmt und später seinerseits weitergibt. Vielleicht gibt es am Ende eine Gepflogenheit, deren Erfinder längst verschwunden sind. In diesem Sinne spreche ich von <em>Protokultur</em>.</p>
+        <p class="artist-signature">Nayla El Hadid</p>
+      </article>
+      <aside class="visit-guide" aria-labelledby="beobachten">
+        <p class="kicker">Das Werk beobachten</p>
+        <h2 id="beobachten">Ein kleines Terrarium</h2>
+        <p>Was hier zu sehen ist, wird in diesem Augenblick berechnet. Jede Begegnung verändert die Beteiligten ein wenig. Sie können die Welt anhalten, genauer hinsehen und mit denselben Anfangsbedingungen noch einmal beginnen.</p>
+        <ol>
+          <li><b>Beginnen.</b> Lassen Sie die Standardanordnung mit „Start“ laufen.</li>
+          <li><b>Ein Individuum begleiten.</b> Wählen Sie eines im Feld oder in der Liste aus. In der Detailansicht erscheinen die beiden Zeichenfolgen seiner letzten Begegnung.</li>
+          <li><b>Vergleichen.</b> Kehren Sie später zu derselben Startzahl zurück und verändern Sie die Versuchsanordnung. Was fällt Ihnen auf?</li>
+        </ol>
+        <a class="model-link" href="#modell">Zur lebenden Schwarmwelt ↓</a>
+      </aside>
+    </section>
+    <section id="modell" class="work" aria-labelledby="modell-heading">
+      <div class="section-intro">
+        <div><h2 id="modell-heading">Die Welt in Bewegung</h2><p>Jeder kleine Kreis ist ein Individuum. Die vier Felder sind Lebensräume mit durchlässigen Grenzen. Innerhalb eines Feldes werden in jedem Zeitschritt zufällig Paare gebildet. Die Verbindungslinien zeigen diese Begegnungen.</p></div>
+        <p class="signal-key"><span class="glyphs">△ ○ ⬡ ◇ ✦</span><span>Dies ist der gesamte Zeichenvorrat. Beide Partner senden in jeder Begegnung acht Zeichen.</span></p>
+      </div>
       <div class="topbar">
-        <div class="mode"><label for="scenario">Anordnung</label><select id="scenario">
+        <div class="mode"><label for="scenario">Versuchsanordnung</label><select id="scenario">
           <option value="baseline">Zustandsgebundene Rituale</option>
           <option value="noSequence">Zustand ohne Sequenz</option>
           <option value="imitation">Sichtbare Sequenzimitation</option>
           <option value="mixing">Durchmischung</option>
           <option value="trace">Experimentelles Sozialgedächtnis</option>
         </select></div>
-        <div class="transport"><button type="button" class="primary" id="toggle" aria-keyshortcuts="Space">Start</button><button type="button" id="step" title="Einen Tick ausführen">Ein Tick</button><label for="speed">Tempo <select id="speed"><option value="1">1 ×</option><option value="4">4 ×</option><option value="12">12 ×</option></select></label></div>
-        <div class="reset"><label for="seed">Seed <input type="number" id="seed" value="23" min="0" max="4294967295" step="1" inputmode="numeric"></label><button type="button" id="restart">Neue Welt</button></div>
+        <div class="transport"><button type="button" class="primary" id="toggle" aria-keyshortcuts="Space">Start</button><button type="button" id="step" title="Einen Zeitschritt berechnen">Ein Schritt</button><label for="speed">Tempo <select id="speed"><option value="1">1 ×</option><option value="4">4 ×</option><option value="12">12 ×</option></select></label></div>
+        <div class="reset"><label for="seed">Startzahl (Seed) <input type="number" id="seed" value="23" min="0" max="4294967295" step="1" inputmode="numeric"></label><button type="button" id="restart">Neue Welt</button></div>
       </div>
       <p class="scenario-note" id="scenario-note"></p>
       <div class="stage">
         <section class="field" aria-label="Simulationsfeld">
-          <div class="fieldhead"><div class="modepair"><button type="button" id="surface" aria-pressed="true">Oberfläche</button><button type="button" id="diagnostic" aria-pressed="false">Diagnose</button></div><button type="button" id="gallery" aria-pressed="false">Galerieansicht</button></div>
+          <div class="fieldhead"><div class="modepair"><button type="button" id="surface" aria-pressed="true">Außenansicht</button><button type="button" id="diagnostic" aria-pressed="false">Innenansicht</button></div><button type="button" id="gallery" aria-pressed="false">Galerieansicht</button></div>
           <div class="canvas-wrap">
             <canvas id="world" aria-label="Vier Zonen mit Agenten und tatsächlichen symbolischen Begegnungen. Wähle einen Agenten über die Liste oder durch Antippen." role="img"></canvas>
-            <div class="fieldlegend"><span>Linien = tatsächliche Begegnungen im aktuellen Tick</span><span class="glyphs">△ ○ ⬡ ◇ ✦</span></div>
+            <div class="fieldlegend"><span>Eine Linie verbindet die Partner im aktuellen Zeitschritt. Gold markiert das gewählte Individuum.</span><span class="glyphs">△ ○ ⬡ ◇ ✦</span></div>
           </div>
-          <div class="statusline" aria-live="off"><span>Tick <b id="tick">0</b></span><span>Begegnungen <b id="encounters">0</b></span><span>Generationswechsel <b id="turnovers">0</b></span><span id="status">Bereit</span></div>
+          <div class="statusline" aria-live="off"><span>Schritt <b id="tick">0</b></span><span>Begegnungen <b id="encounters">0</b></span><span>Generationswechsel <b id="turnovers">0</b></span><span id="status">Bereit</span></div>
         </section>
         <aside class="inspector" aria-label="Beobachtung eines Individuums">
           <div class="inspector-head"><p class="kicker">Beobachtung</p><label for="agent">Individuum</label><select id="agent"></select></div>
           <div id="agent-card" class="agent-card"><div class="agent-glyph" id="last-symbol">·</div><div><h2 id="agent-name">A00</h2><p id="agent-meta">Zone 1</p></div></div>
           <div class="episode">
             <div class="sectionheading"><h2>Letzte Begegnung</h2><span id="episode-tick"></span></div>
-            <p id="episode-empty">Starte einen Lauf oder führe einen Tick aus.</p>
+            <p id="episode-empty">Mit „Start“ oder „Ein Schritt“ beginnt die erste Begegnung.</p>
             <div id="episode-details" hidden><div id="pulse-grid" class="pulse-grid"></div><p id="pulse-caption"></p></div>
           </div>
           <div id="diagnostic-details" hidden>
             <div class="sectionheading"><h2>Privater Zustand</h2></div>
-            <div id="valence"></div><h3>Schätzung des Gegenübers</h3><div id="belief"></div>
-            <p class="small">Zustandsnummern sind interne Modellkategorien, keine Wörter oder Gefühle. Die Schätzung kennt nicht den tatsächlichen Zustand des Partners.</p>
+            <div id="valence"></div><div class="state-key" aria-label="Farbskala der Zustandsbereiche"><span><i style="--state:#8fb4b7"></i>Z0</span><span><i style="--state:#b2c7a0"></i>Z1</span><span><i style="--state:#d3ac88"></i>Z2</span><span><i style="--state:#b1a3cd"></i>Z3</span></div><h3>Schätzung des Gegenübers</h3><div id="belief"></div>
+            <p class="small">Die zwei Valenzwerte a (−1 bis 1) und b (0 bis 1) ergeben vier Zustandsbereiche (Z0–Z3), dargestellt durch die Farben der Wesen. Die Balken zeigen, wie wahrscheinlich das gewählte Individuum diese Bereiche beim Gegenüber einschätzt. Es erfährt aus dessen Zeichen keinen tatsächlichen Zustandswert. Der Decoy ist ein unabhängig veränderlicher Vergleichszustand für die Auswertung; er steuert das Wesen nicht.</p>
           </div>
-          <div class="explanation"><h2>Was ist hier sichtbar?</h2><p>Begegnungen werden innerhalb einer Zone zufällig gepaart, nicht nach räumlicher Nähe. Die Zeichen besitzen keine vorgegebenen Bedeutungen.</p><p>Der erste Puls folgt einer individuellen Emissionsverteilung, in der Baseline abhängig vom internen Zustand. Weitere Pulse entstehen aus einer erlernten Handlungspolitik. Die Linien zeigen keine nachgewiesenen Beziehungen.</p></div>
+          <div class="explanation"><h2>So lesen Sie die Zeichen</h2><p>Die obere Zeile gehört dem ausgewählten Individuum, die untere seinem Gegenüber. Von links nach rechts sehen Sie acht gemeinsame Pulse. In der Standardanordnung hängt das erste Zeichen (gold gerahmt) vom jeweiligen eigenen Zustand ab. Ab dem zweiten Puls können die anfängliche Einschätzung des Gegenübers und dessen vorheriges Zeichen die nächste Äußerung mitbestimmen. Der Austausch wird Puls für Puls berechnet.</p><p>In der Außenansicht sehen Sie die sichtbaren Zeichen und Begegnungen. In der Innenansicht können Sie zusätzlich nachsehen, wie sie einander einschätzen.</p><a class="inline-link" href="#hintergrund">Was verändert eine Begegnung?</a></div>
         </aside>
       </div>
     </section>
-    <section class="notes"><h2>Eine Versuchsanordnung, kein Nachweis</h2><p>Diese Browserfassung ist eine Präsentationsadaption des Schwarmwelt-I-Labors 0.1.0. Sie übernimmt dessen Modellregeln, verwendet aber einen eigenen Zufallsgenerator. Gleiche Seeds im Python-Labor und im Browser ergeben daher nicht dieselben Trajektorien. Das Labor selbst ist keine numerische Replik der früheren Batchversuche. Die sichtbaren Folgen sind ein Anlass zum Beobachten, kein Beweis von Sprache, Kultur oder eigenständiger Wertigkeit.</p><p>Alle Vorgänge finden lokal im Browser statt. Keine Aufzeichnung oder Übertragung von Nutzerdaten. <a href="https://github.com/Rororo-Fuchs/schwarmwelt">Projektarchiv</a> · <a href="https://github.com/Rororo-Fuchs/schwarmwelt/blob/74df9d5a969d4651c730125905a2a4b861125f62/LICENSE">MIT-Lizenz</a></p></section>
+    <section class="interpretation" id="hintergrund" aria-labelledby="hintergrund-title">
+      <header class="essay-heading"><p class="kicker">Nayla El Hadid · Erläuterungen zum Modell</p><h2 id="hintergrund-title">Was eine Begegnung mit einem Wesen macht</h2><p>Ich habe die Welt so eingerichtet, dass ein Individuum seinen eigenen Zustand hat, vom Zustand eines anderen aber nur über dessen Äußerungen etwas erfahren kann. Das ist der Ausgangspunkt für alles Weitere.</p></header>
+      <div class="process">
+        <article class="process-card"><h3>Ein eigener Zustand</h3><p>Jedes Wesen hat zwei innere, fortwährend veränderliche Werte. Der erste beeinflusst, wie beharrlich es sich in einer Richtung bewegt, der zweite unter anderem seine Bewegungsgeschwindigkeit. Je nachdem, wie diese Werte liegen, befindet es sich in einem von vier Zustandsbereichen. Beim Austausch mit einem Gegenüber können sich die Werte ändern. Das nenne ich hier <strong>Valenz</strong>: Eine Begegnung hat für das Wesen selbst eine günstigere oder ungünstigere Wirkung, gemessen an seiner eigenen bisherigen Erfahrung. Die Regel, nach der diese Wirkung entsteht, habe ich angelegt.</p></article>
+        <article class="process-card"><h3>Ein Zeichen wird geäußert</h3><p>In der Standardanordnung hängt die Wahrscheinlichkeit eines Zeichens beim ersten Puls vom eigenen inneren Zustand ab. Bei jedem Wesen ist diese Verteilung ein wenig anders. Das Dreieck bedeutet deshalb nicht bei allen dasselbe. Zwei Wesen verwenden dieselben fünf Zeichen und können dennoch sehr unterschiedlich in Erscheinung treten.</p></article>
+        <article class="process-card"><h3>Eine Vermutung entsteht</h3><p>Das Gegenüber sieht nur das Zeichen. Es schätzt daraus, in welchem der vier Zustandsbereiche sich der andere befinden könnte. Eine solche Schätzung entsteht aus seinen eigenen Beobachtungen und bleibt veränderlich. Ich habe den Wesen keinen Zugang zum tatsächlichen inneren Zustand ihrer Partner gegeben. Was sie vom anderen wissen, ist somit eine Hypothese.</p></article>
+        <article class="process-card"><h3>Eine Folge verändert die nächste</h3><p>Nach dem ersten Puls wählen die beiden in der Standardanordnung weitere Zeichen unter dem Eindruck ihrer anfänglichen Schätzung und des jeweils vorangegangenen Zeichens des Partners. Die eigenen inneren Veränderungen während der ganzen Begegnung wirken auf das Lernen zurück. Je nach Wirkung wird es wahrscheinlicher oder unwahrscheinlicher, dass bestimmte Zeichen des Partners in späteren Begegnungen aufgegriffen werden. Beide nehmen also eine veränderte eigene Disposition aus derselben achtpulsigen Begegnung mit.</p></article>
+        <article class="process-card"><h3>Orte schaffen Nachbarschaften</h3><p>Die Wesen bewegen sich in vier Zonen. Sie können die Grenzen überschreiten, im Grundmodell aber nur selten. Wer in einer Zone bleibt, trifft immer wieder auf einen Teil derselben Bevölkerung. Die Orte bieten somit Gelegenheit, dass sich unterschiedliche Gewohnheiten entwickeln. Die Partner werden jeweils zufällig innerhalb der Zone bestimmt.</p></article>
+        <article class="process-card"><h3>Die Bevölkerung wechselt</h3><p>Alle 1200 Zeitschritte werden sechs der 48 Individuen durch Neuankömmlinge mit neuen inneren Zuständen und Lernständen ersetzt. Wenn Sie länger bei zwölffacher Geschwindigkeit beobachten, können Sie solche Wechsel erleben. Das ist für mich der besonders interessante Moment: Kann in einem Ort etwas Bestand haben, während die Wesen, die es hervorgebracht haben, nach und nach verschwinden?</p></article>
+      </div>
+      <div class="reading-note"><h3>Zwei Arten, auf dieselbe Welt zu schauen</h3><p>Ich kann die Welt anhand sichtbarer Zeichen und Begegnungen von außen betrachten. Oder ich kann in der <strong>Innenansicht</strong> die beiden Valenzwerte und die privaten Zustandsschätzungen des ausgewählten Wesens betrachten. Ich kann die beiden Perspektiven wechseln, ohne damit die Entwicklung der Welt zu verändern. Auch das Anhalten und Auswählen verändern keine Lerngewichte.</p></div>
+    </section>
+    <section class="variants" id="anordnungen" aria-labelledby="varianten-title">
+      <header class="essay-heading"><p class="kicker">Die Versuchsanordnungen</p><h2 id="varianten-title">Wenn man eine Bedingung verändert</h2><p>Es ist gar nicht so leicht herauszufinden, warum sich in einer kleinen Welt etwas wiederholt. Deshalb lassen sich diese fünf Anordnungen am Modell vergleichen. Bei jeder wird eine bestimmte Möglichkeit betont, verändert oder herausgenommen. Die Startzahl legt die Zufallsfolge fest; bei gleichem Szenario und gleicher Zahl kann dieselbe Entwicklung erneut betrachtet werden.</p></header>
+      <dl class="variant-list">
+        <div><dt>Zustandsgebundene Rituale <span>Grundmodell</span></dt><dd>Die Bewohner schätzen den fremden Zustand, können an die sichtbare Zeichenfolge anschließen und lernen aus der Veränderung ihrer eigenen Valenz. Das Gedächtnis des Grundmodells liegt bei den einzelnen Wesen. Was könnte sich aus vielen solchen Begegnungen ergeben?</dd></div>
+        <div><dt>Zustand ohne Sequenz</dt><dd>Bei der Wahl der Folgezeichen zählt die am ersten Puls gebildete Zustandsschätzung; das unmittelbar vorherige Partnersymbol ist dabei kein Auswahlmerkmal mehr. Die Zeichen werden weiterhin beobachtet und können die laufende Schätzung verändern. Was passiert mit den Abläufen, wenn diese Form des Anknüpfens entfällt?</dd></div>
+        <div><dt>Sichtbare Sequenzimitation</dt><dd>Das erste Zeichen hängt nicht vom eigenen Zustand ab. Für die Folgezeichen zählt das vorige Partnersymbol, nicht die private Einschätzung des anderen. Die innere Reaktion auf die laufende Schätzung bleibt erhalten. Können geordnete Folgen auch auf diese Weise entstehen?</dd></div>
+        <div><dt>Durchmischung</dt><dd>Die Grenzen zwischen den vier Zonen sind vollständig durchlässig: Wer eine Grenze erreicht, kann sie passieren. Die übrigen Regeln bleiben wie im Grundmodell. Die Nachbarschaften wechseln leichter. Was verändert sich, wenn ein Ort weniger dauerhaft von denselben Bewohnern geprägt wird?</dd></div>
+        <div><dt>Experimentelles Sozialgedächtnis</dt><dd>Hier habe ich zusätzlich einen vergänglichen, für alle Bewohner einer Zone verfügbaren Speicher eingerichtet. Eine Begegnung kann dort eine Spur der eigenen Reaktion hinterlassen, die in ähnlichem Kontext spätere Zeichenwahlen beeinflusst. Damit habe ich eine Möglichkeit der Überlieferung selbst eingebaut. Ich kann sie mit dem Grundmodell vergleichen, in dem das Gemeinsame allein aus individuellen Lebensgeschichten und Begegnungen entstehen müsste.</dd></div>
+      </dl>
+      <p><a class="inline-link" href="#modell">Die Anordnung am Modell wählen ↑</a></p>
+    </section>
+    <section class="history" id="geschichte" aria-labelledby="geschichte-title">
+      <header class="essay-heading"><p class="kicker">Entstehungsgeschichte</p><h2 id="geschichte-title">Vom Erkennen einer Gewohnheit</h2></header>
+      <div class="artist-copy">
+        <p>In der ersten Schwarmwelt gab es im Sommer 2026 verschiedene Versuchsanordnungen. Mich interessierte besonders, wie aus dem Verhältnis zum eigenen Zustand eine Beziehung zu einem anderen entstehen könnte. Und wie aus wiederholten Begegnungen eine gemeinsame Praxis werden könnte.</p>
+        <p>Es gab tatsächlich Stellen, an denen man meinen konnte, eine Art örtlichen Dialekt zu sehen. Bei genauerer Prüfung stellte sich in einem frühen Versuch allerdings heraus, dass die Schätzung des fremden Zustands, die mir so wichtig gewesen war, überhaupt nicht wirksam geworden war. Die sichtbaren Zeichenfolgen kamen ohne sie zustande. Das fand ich ausgesprochen aufschlussreich: Ich hatte etwas zu sehen geglaubt, das es in genau dieser Form in der Maschine gar nicht gab.</p>
+        <p>In späteren Versuchen hatte die private Zustandsschätzung Einfluss auf das Handeln. Die Weitergabe einer gemeinsamen Praxis ließ sich dennoch nicht überzeugend von der Nachahmung sichtbarer Zeichenfolgen unterscheiden. Damit wurde die Frage für mich noch einmal eine andere. Wann hätten wir es wirklich mit etwas gemeinsam Hervorgebrachtem zu tun, das von mehreren Wesen getragen wird? Und wann mit einer Ordnung, die nur für uns beim Zuschauen entsteht?</p>
+        <p>Das Labor, aus dem diese Browserfassung hervorgegangen ist, ermöglicht es, solche Vorgänge in Echtzeit zu betrachten. Mich interessiert, wie sich Ihr Blick verändert, wenn Sie erst eine Weile die Zeichen und dann die inneren Zustände betrachten. Wann kommt Ihnen einer der Kreise wie ein Gegenüber vor? Wann würden Sie sagen, dass hier gerade etwas weitergegeben wird?</p>
+        <p>Mich hat diese Arbeit schließlich zu einer weiteren Frage geführt: Was wäre, wenn für ein künstliches Individuum seine eigene Existenz tatsächlich an Bedingungen geknüpft wäre? Daran setzt <em>Schwarmwelt II</em> an. Dort geht es unter anderem darum, wie knappe Ressourcen und begrenzte Lebenszeit das Verhalten verändern könnten. In dem kleinen Labor hier betrachten wir noch die einfachere Anordnung aus inneren Zuständen, Zeichen und Begegnungen.</p>
+        <p class="artist-signature">Nayla El Hadid</p>
+      </div>
+    </section>
+    <section class="notes" aria-label="Zum Modell und Archiv">
+      <details><summary>Zum Modell, zu den Versuchsergebnissen und zum Archiv</summary>
+        <p>Die interaktive Arbeit ist eine JavaScript-Adaption des <a href="https://github.com/Rororo-Fuchs/schwarmwelt/tree/74df9d5a969d4651c730125905a2a4b861125f62/lab/0.1.0">Schwarmwelt-I-Labors 0.1.0</a>. Die Simulationsregeln werden im Browser ausgeführt; die Zufallsfolge ist eine andere als die der historischen Python-Fassung. Auch das Python-Labor war eine eigene Fassung neben dem früheren Batchmodell. Die historischen kontrollierten Experimente und ihre Auswertungen bleiben deshalb eigenständige Artefakte. Die Browserfassung macht die Versuchsanordnung erfahrbar.</p>
+        <p>Die frühere Nachweislinie erbrachte Anhaltspunkte für private Zustandsschätzung und deren Handlungswirkung. Ein robuster Nachweis von Protokultur unter den geprüften Bedingungen gelang nicht, insbesondere nicht gegen Kontrollmodelle mit sichtbarer Imitation. Der <a href="https://github.com/Rororo-Fuchs/schwarmwelt/blob/74df9d5a969d4651c730125905a2a4b861125f62/methodology/Schwarmwelt_E001_bis_E004_Methodischer_Abschlussbericht.md">methodische Abschlussbericht</a> dokumentiert die Ergebnisse und ihre Grenzen. Das <a href="https://github.com/Rororo-Fuchs/schwarmwelt">Projektarchiv</a> enthält sowohl die entstandenen Programme als auch die verworfenen Ansätze.</p>
+        <p>Die Simulation läuft vollständig lokal im Browser. Es werden keine Nutzerdaten aufgezeichnet oder übertragen. <a href="https://github.com/Rororo-Fuchs/schwarmwelt/blob/74df9d5a969d4651c730125905a2a4b861125f62/LICENSE">MIT-Lizenz</a>.</p>
+      </details>
+    </section>
   </main>
   <footer>Schwarmwelt I · Browsermodell der UNW — Galerie der Unwahrscheinlichkeiten</footer>
   <script type="module" src="app.mjs"></script>
